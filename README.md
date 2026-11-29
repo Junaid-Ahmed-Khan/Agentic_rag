@@ -1,23 +1,24 @@
 ﻿# Agentic RAG
 
-Megabot is a document question-answering assistant built with FastAPI, LangGraph, Gemini, FAISS, and Hugging Face embeddings. The API supports authenticated chat, PDF indexing, conversation history, and optional Wikipedia search. A Streamlit chat UI is also present in `frontend/app.py`.
+Megabot is an agentic retrieval-augmented generation (RAG) assistant. Its browser interface is built with HTML, CSS, and JavaScript, and its API uses FastAPI, LangGraph, Gemini, FAISS, and Hugging Face embeddings.
 
 ## Features
 
-- Ask questions about uploaded PDFs with answers grounded in retrieved passages.
-- Use general model knowledge, with optional Wikipedia search.
-- Sign up and sign in with JWT access and rotating refresh tokens.
+- Ask questions about PDFs uploaded to the assistant.
+- Get answers from general model knowledge, with optional Wikipedia search.
+- Sign up and sign in using JWT access and refresh tokens.
 - Save and retrieve chat history in SQLite.
-- Build a FAISS index from uploaded PDF documents.
+- Index PDF documents for semantic search with FAISS.
 
 ## Requirements
 
 - Python 3.10 or newer
-- A Google Gemini API key (`GOOGLE_API_KEY` or `GEMINI_API_KEY`)
+- A Google Gemini API key (`GEMINI_API_KEY` or `GOOGLE_API_KEY`)
+- A modern browser
 
 ## Setup
 
-From the repository root, create and activate a virtual environment, then install dependencies:
+From the repository root, create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
@@ -35,20 +36,20 @@ macOS/Linux:
 source .venv/bin/activate
 ```
 
-Install the Python packages:
+Install the backend dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in the repository root:
+Create a `.env` file in the repository root. For example:
 
 ```dotenv
-GOOGLE_API_KEY=your_gemini_api_key
+GEMINI_API_KEY=your_gemini_api_key
 JWT_SECRET=replace_with_a_long_random_secret
 ```
 
-`JWT_SECRET` is optional for local experiments, but set a stable secret for persistent sessions. If omitted, the application generates a temporary secret each time it starts.
+You can also copy `env (1).example` and fill in the values. Set a stable `JWT_SECRET` so existing refresh sessions remain valid after restarting the server.
 
 Optional backend settings:
 
@@ -57,37 +58,42 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 PDF_PATH=docs
 INDEX_DIR=faiss_index
 REBUILD_INDEX=false
-CORS_ORIGINS=http://localhost:8501
+CORS_ORIGINS=http://localhost:5500
 AUTH_DB=megabot.db
 ```
 
-The backend defaults to looking for PDFs in `backend/docs` and stores its FAISS index and SQLite database relative to the backend working directory. Set paths explicitly if you want a different location.
+The backend reads `PDF_PATH`, `INDEX_DIR`, and `AUTH_DB` relative to its working directory. By default, its PDF folder and generated data are under `backend/`.
 
-## Run the API
+## Run the application
 
-Start the server from the `backend` directory so its local Python modules resolve correctly:
+Start the API from the `backend` directory:
 
 ```bash
 cd backend
 uvicorn agentic_rag:app --reload --port 8000
 ```
 
-Open the interactive API documentation at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). The health endpoint is `GET /health`.
+In a second terminal, serve the static frontend from the `frontend` directory:
 
-### Main API routes
+```bash
+cd frontend
+python -m http.server 5500
+```
+
+Open [http://localhost:5500](http://localhost:5500). The JavaScript frontend currently points to the API at `http://localhost:8000` (`API_URL` in `frontend/script.js`). The API's interactive documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs), and its health check is `GET /health`.
+
+If you serve the frontend from a different origin, update `API_URL` in `frontend/script.js` and set `CORS_ORIGINS` in `.env` to that frontend origin before starting the API.
+
+## API routes
 
 - `POST /auth/signup`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me`
-- `POST /uploadDocuments` — upload/index PDF documents (authenticated)
+- `POST /uploadDocuments` — upload and index PDF documents (authenticated)
 - `POST /askMegabot` — ask a question (authenticated)
 - `GET /chats`, `GET /chats/{chat_id}`, `DELETE /chats/{chat_id}` — manage saved chats (authenticated)
 
-Use the access token returned by login as a Bearer token for authenticated routes. See `/docs` for request schemas and responses.
+See `/docs` for request and response schemas. Authenticated routes expect a Bearer access token.
 
-## Streamlit UI
-
-`frontend/app.py` contains a Streamlit interface, but it currently imports `frontend.agentic_rag`, while the backend module is located at `backend/agentic_rag.py`. The Streamlit package is also not currently listed in `requirements.txt`. The UI needs those project wiring/dependency issues resolved before its run command can be documented as working.
-
-## Repository layout
+## Project structure
 
 ```text
 backend/
@@ -96,11 +102,14 @@ backend/
   database.py      SQLite users, chats, messages, and token storage
   memory.py        Chat history conversion and context trimming
 frontend/
-  app.py           Streamlit chat interface
+  index.html       Browser interface
+  style.css        Frontend styles
+  script.js        API requests, authentication, and chat behavior
+  bot3d.js         3D bot rendering
 requirements.txt   Backend Python dependencies
 ```
 
 ## Notes
 
 - The first embedding run may download the Hugging Face embedding model.
-- Do not commit `.env`, API keys, or generated database/index files.
+- Keep API keys and `.env` files private. Do not commit credentials or generated database/index files.
