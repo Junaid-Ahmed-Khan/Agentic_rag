@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Megabot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Bot template: gradients are defined once, the drawing is copied into every .bot by script.js -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="gBody" cx="0.33" cy="0.27" r="0.85">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.45" stop-color="#e4e8ef" />
+        <stop offset="0.8" stop-color="#b4bccb" />
+        <stop offset="1" stop-color="#8b95a9" />
+      </radialGradient>
+      <radialGradient id="gHead" cx="0.3" cy="0.18" r="0.95">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.5" stop-color="#e6eaf1" />
+        <stop offset="0.85" stop-color="#b9c1cf" />
+        <stop offset="1" stop-color="#97a1b4" />
+      </radialGradient>
+      <linearGradient id="gArm" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.55" stop-color="#c9d0db" />
+        <stop offset="1" stop-color="#8d97aa" />
+      </linearGradient>
+      <linearGradient id="gEar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#eef1f6" />
+        <stop offset="1" stop-color="#98a2b5" />
+      </linearGradient>
+      <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1f3354" />
+        <stop offset="0.5" stop-color="#0c1526" />
+        <stop offset="1" stop-color="#050a14" />
+      </linearGradient>
+      <radialGradient id="gScreenGlow" cx="0.5" cy="0.55" r="0.6">
+        <stop offset="0" stop-color="#35d0ff" stop-opacity="0.22" />
+        <stop offset="1" stop-color="#35d0ff" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="gShade" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#000" stop-opacity="0.4" />
+        <stop offset="1" stop-color="#000" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="gEye" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a6f3ff" />
+        <stop offset="1" stop-color="#1fb8f0" />
+      </linearGradient>
+      <filter id="eyeGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.2" result="b" />
+        <feMerge>
+          <feMergeNode in="b" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <symbol id="bot" viewBox="0 0 200 220">
+      <g class="bot-inner">
+        <!-- arms -->
+        <g class="arm arm-l">
+          <ellipse cx="42" cy="160" rx="16" ry="38" transform="rotate(12 42 160)" fill="url(#gArm)" />
+          <ellipse cx="37" cy="148" rx="4" ry="16" transform="rotate(12 37 148)" fill="#fff" opacity="0.55" />
+        </g>
+        <g class="arm arm-r">
+          <ellipse cx="158" cy="160" rx="16" ry="38" transform="rotate(-12 158 160)" fill="url(#gArm)" />
+          <ellipse cx="152" cy="148" rx="3" ry="14" transform="rotate(-12 152 148)" fill="#fff" opacity="0.35" />
+        </g>
+
+        <!-- body -->
+        <circle cx="100" cy="165" r="50" fill="url(#gBody)" />
+        <ellipse cx="100" cy="130" rx="46" ry="14" fill="url(#gShade)" />
+        <path d="M62 173.5 H92 L98 181.5 H138" stroke="#fff" stroke-width="2" fill="none" opacity="0.7" />
+        <path d="M62 172 H92 L98 180 H138" stroke="#a3acbb" stroke-width="2" fill="none" />
+        <ellipse cx="76" cy="150" rx="14" ry="7" transform="rotate(-30 76 150)" fill="#fff" opacity="0.5" />
+
+        <!-- head -->
+        <g class="head">
+          <rect x="22" y="58" width="16" height="36" rx="8" fill="url(#gEar)" />
+          <rect x="162" y="58" width="16" height="36" rx="8" fill="url(#gEar)" />
+          <rect x="32" y="22" width="136" height="104" rx="42" fill="url(#gHead)" />
+          <rect x="33" y="23" width="134" height="102" rx="41" fill="none" stroke="#fff" stroke-opacity="0.55" />
+          <ellipse cx="66" cy="33" rx="26" ry="7" transform="rotate(-16 66 33)" fill="#fff" opacity="0.75" />
+
+          <!-- screen -->
+          <rect x="46" y="36" width="108" height="76" rx="30" fill="url(#gScreen)" stroke="#3b4c6b" stroke-width="1.5" />
+          <rect x="46" y="36" width="108" height="76" rx="30" fill="url(#gScreenGlow)" />
+
+          <!-- eyes + smile -->
+          <g class="face">
+            <g filter="url(#eyeGlow)">
+              <path class="eye" d="M68 78 Q78 60 88 78 Z" fill="url(#gEye)" />
+              <path class="eye" d="M112 78 Q122 60 132 78 Z" fill="url(#gEye)" />
+              <path d="M92 90 Q100 100 108 90 Z" fill="url(#gEye)" />
+            </g>
+          </g>
+
+          <!-- glass reflection -->
+          <path d="M58 48 Q82 40 122 44 Q92 52 60 68 Z" fill="#fff" opacity="0.09" />
+        </g>
+      </g>
+    </symbol>
+  </svg>
+
+
+  <!-- ================= LOADING PAGE (checks for a saved session) ================= -->
+  <section id="loadingPage" class="center-page">
+    <svg class="bot medium floating"><use href="#bot" /></svg>
+    <p class="loading-text">Loading Megabot...</p>
+  </section>
+
+
+  <!-- ================= SIGN-IN PAGE ================= -->
+  <section id="loginPage" class="login-page hidden">
+    <div class="glow"></div>
+
+    <svg class="bot medium floating"><use href="#bot" /></svg>
+
+    <form id="loginForm" class="login-card">
+      <h2>Welcome back</h2>
+      <p class="login-sub">Sign in to continue to <span class="orange">Megabot</span></p>
+
+      <label for="emailInput">Email</label>
+      <input
+        type="email"
+        id="emailInput"
+        placeholder="you@example.com"
+        autocomplete="username"
+        required
+      />
+
+      <label for="passwordInput">Password</label>
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      />
+
+      <p id="loginNotice" class="login-success hidden"></p>
+      <p id="loginError" class="login-error hidden"></p>
+
+      <button type="submit" id="loginBtn" class="btn-orange full">Sign In</button>
+
+      <p class="login-switch">
+        Don't have an account?
+        <button type="button" id="showSignupBtn" class="link-btn">Create one</button>
+      </p>
+    </form>
+  </section>
+
+
+  <!-- ================= SIGN-UP PAGE ================= -->
+  <section id="signupPage" class="login-page hidden">
+    <div class="glow"></div>
+
+    <svg class="bot medium floating"><use href="#bot" /></svg>
+
+    <form id="signupForm" class="login-card">
+      <h2>Create your account</h2>
+      <p class="login-sub">Join <span class="orange">Megabot</span> in a few seconds</p>
+
+      <label for="signupName">Name</label>
+      <input
+        type="text"
+        id="signupName"
+        placeholder="Your name"
+        autocomplete="name"
+        maxlength="50"
+        required
+      />
+
+      <label for="signupEmail">Email</label>
+      <input
+        type="email"
+        id="signupEmail"
+        placeholder="you@example.com"
+        autocomplete="username"
+        required
+      />
+
+      <label for="signupPassword">Password</label>
+      <input
+        type="password"
+        id="signupPassword"
+        placeholder="At least 8 characters"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      />
+
+      <label for="signupConfirm">Confirm password</label>
+      <input
+        type="password"
+        id="signupConfirm"
+        placeholder="Type the password again"
+        autocomplete="new-password"
+        required
+      />
+
+      <p id="signupError" class="login-error hidden"></p>
+
+      <button type="submit" id="signupBtn" class="btn-orange full">Create Account</button>
+
+      <p class="login-switch">
+        Already have an account?
+        <button type="button" id="showLoginBtn" class="link-btn">Sign in</button>
+      </p>
+    </form>
+  </section>
+
+
+  <!-- ================= WELCOME PAGE ================= -->
+  <section id="welcomePage" class="welcome hidden">
+    <div class="glow"></div>
+
+    <span class="pill">✦ YOUR PERSONAL AI COMPANION</span>
+
+    <div class="bot-wrap">
+      <svg class="bot big floating"><use href="#bot" /></svg>
+      <div class="shadow"></div>
+    </div>
+
+    <h1>Hello, I'm <span class="orange">Megabot.</span></h1>
+    <p class="subtitle">
+      Your curious little AI companion. Ask questions, explore ideas,<br />
+      and discover something new every day.
+    </p>
+
+    <button id="getStartedBtn" class="btn-orange big-btn">Get Started &nbsp;→</button>
+
+    <p class="powered">Powered by Gemini AI &nbsp;•&nbsp; Wikipedia Search</p>
+  </section>
+
+
+  <!-- ================= CHAT PAGE ================= -->
+  <section id="chatPage" class="chat-page hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-head">
+          <div class="sidebar-logo">Mega<span class="orange">Bot</span></div>
+          <!-- close button (only visible on phones) -->
+          <button id="closeSidebarBtn" class="close-sidebar" type="button">✕</button>
+        </div>
+        <button id="newChatBtn" class="btn-outline">+ New Chat</button>
+        <p class="sidebar-title">CONVERSATION HISTORY</p>
+      </div>
+
+      <ul id="historyList" class="history-list"></ul>
+
+      <div class="sidebar-bottom">
+        <!-- Click it, or drag PDF files onto it -->
+        <button id="uploadBtn" class="upload-btn" type="button">
+          <span class="upload-icon">⬆</span>
+          <span class="upload-text">
+            <strong id="uploadLabel">Upload Documents</strong>
+            <small id="uploadHint">PDF files • click or drag here</small>
+          </span>
+        </button>
+        <input type="file" id="fileInput" accept=".pdf" multiple hidden />
+
+        <!-- who is signed in + sign out -->
+        <div class="user-card">
+          <div id="userAvatar" class="avatar">U</div>
+          <div class="user-info">
+            <strong id="userName">User</strong>
+            <small id="userEmail">user@example.com</small>
+          </div>
+          <button id="logoutBtn" class="logout-btn" type="button">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- dark layer behind the sidebar on phones; tap it to close -->
+    <div id="backdrop" class="backdrop"></div>
+
+    <!-- Main chat area -->
+    <main class="main">
+      <header class="chat-header">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div class="logo-box">
+          <svg class="bot tiny floating-small"><use href="#bot" /></svg>
+        </div>
+        <div class="header-title">
+          <h2>Megabot</h2>
+          <small>Your AI companion</small>
+        </div>
+        <div class="online"><span class="online-dot"></span>Online</div>
+      </header>
+
+      <div id="messages" class="messages">
+        <!-- shown only when the chat is empty -->
+        <div id="emptyState" class="empty-state">
+          <svg class="bot medium floating"><use href="#bot" /></svg>
+          <h3>What can I help you with?</h3>
+          <p>Ask me anything. I'll do my best to find the right answer.</p>
+
+          <div class="chips">
+            <button class="chip" type="button">What is Artificial Intelligence?</button>
+            <button class="chip" type="button">Explain Machine Learning</button>
+            <button class="chip" type="button">Summarize my documents</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <form id="chatForm" class="input-box">
+          <textarea
+            id="questionInput"
+            rows="1"
+            placeholder="Message Megabot..."
+          ></textarea>
+
+          <div class="input-row">
+            <button type="button" id="webSearchBtn" class="wiki-toggle">
+              <span class="wiki-dot"></span>
+              Wikipedia Search
+              <span id="wikiBadge" class="badge">OFF</span>
+            </button>
+
+            <button type="submit" id="sendBtn" class="send-btn">➤</button>
+          </div>
+        </form>
+        <p class="disclaimer">Megabot can make mistakes. Always verify important information.</p>
+      </div>
+    </main>
+
+  </section>
+
+  <!-- Markdown renderer + sanitizer: these MUST load before script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <!-- 3D mascot: Three.js must load before bot3d.js, and bot3d.js before script.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="bot3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

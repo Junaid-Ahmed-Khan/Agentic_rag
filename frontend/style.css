@@ -1,0 +1,1174 @@
+/* ---------- Basics ---------- */
+:root {
+  --bg: #0b0b0d;
+  --panel: #141417;
+  --panel-light: #1d1d22;
+  --border: #2a2a30;
+  --orange: #ff6a00;
+  --text: #ffffff;
+  --muted: #9a9aa3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.orange {
+  color: var(--orange);
+}
+
+/* ---------- Buttons ---------- */
+.btn-orange {
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(255, 106, 0, 0.4);
+  transition: transform 0.2s;
+}
+
+.btn-orange:hover {
+  transform: scale(1.05);
+}
+
+.big-btn {
+  padding: 16px 44px;
+  font-size: 16px;
+}
+
+.btn-outline {
+  width: 100%;
+  background: transparent;
+  color: var(--orange);
+  border: 1px solid var(--orange);
+  padding: 11px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 106, 0, 0.12);
+}
+
+/* ---------- Bot sizes + floating animation ---------- */
+svg.bot {
+  display: block;
+  filter: drop-shadow(0 0 25px rgba(255, 106, 0, 0.45));
+}
+
+svg.bot.big    { width: 190px; height: 209px; }
+svg.bot.medium { width: 120px; height: 132px; }
+svg.bot.tiny   { width: 30px;  height: 33px; }
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-small {
+  animation: floatSmall 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: perspective(700px) translateY(0)     rotateY(-14deg) rotateX(3deg); }
+  50%      { transform: perspective(700px) translateY(-16px) rotateY(14deg)  rotateX(-3deg); }
+}
+
+@keyframes floatSmall {
+  0%, 100% { transform: perspective(300px) translateY(0)    rotateY(-12deg); }
+  50%      { transform: perspective(300px) translateY(-3px) rotateY(12deg); }
+}
+
+/* ---------- Blinking eyes ---------- */
+.eye {
+  transform-box: fill-box;          /* scale around the eye itself */
+  transform-origin: center bottom;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97%           { transform: scaleY(0.1); }   /* eyes squash shut */
+}
+
+/* ---------- 3D mascot: layered parts + hover animation ---------- */
+svg.bot {
+  overflow: visible;
+}
+
+.bot-inner,
+.head,
+.arm,
+.face {
+  transform-box: fill-box;
+}
+
+.bot-inner {
+  transform-origin: 50% 60%;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.head {
+  transform-origin: 50% 100%;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.arm {
+  transform-origin: 50% 8%;      /* swing from the shoulder */
+  transition: transform 0.4s ease;
+}
+
+.face {
+  transition: filter 0.3s;
+}
+
+/* hover: the big and medium bots come alive (the tiny badges stay calm) */
+svg.bot:not(.tiny):hover {
+  cursor: pointer;
+}
+
+svg.bot:not(.tiny):hover .bot-inner {
+  transform: scale(1.07);
+}
+
+svg.bot:not(.tiny):hover .head {
+  transform: translateY(-4px) rotate(-5deg);
+}
+
+svg.bot:not(.tiny):hover .arm-l {
+  transform: rotate(10deg);
+}
+
+svg.bot:not(.tiny):hover .arm-r {
+  animation: wave 0.7s ease-in-out infinite;
+}
+
+svg.bot:not(.tiny):hover .face {
+  filter: brightness(1.35);
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(-38deg); }
+}
+
+/* ---------- Real 3D bot (canvas drawn by bot3d.js) ---------- */
+canvas.bot3d {
+  display: block;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: drop-shadow(0 0 18px rgba(255, 106, 0, 0.35));
+}
+
+canvas.bot3d.big    { width: 190px; height: 209px; }
+canvas.bot3d.medium { width: 120px; height: 132px; }
+
+/* ---------- Welcome page ---------- */
+.welcome {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;   /* centers everything vertically */
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft orange glow, exactly in the middle behind the bot */
+.glow {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.22), transparent 65%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* everything except the glow sits above it */
+.welcome > *:not(.glow),
+.login-page > *:not(.glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.pill {
+  border: 1px solid rgba(255, 106, 0, 0.55);
+  background: rgba(255, 106, 0, 0.06);
+  color: var(--orange);
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+.bot-wrap {
+  margin-bottom: 20px;
+}
+
+/* the little shadow under the floating bot */
+.shadow {
+  width: 100px;
+  height: 12px;
+  background: rgba(255, 106, 0, 0.3);
+  border-radius: 50%;
+  margin: 18px auto 0;
+  filter: blur(6px);
+  animation: shadowPulse 3s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%      { transform: scale(0.7); opacity: 0.5; }
+}
+
+.welcome h1 {
+  font-size: 44px;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 34px;
+}
+
+.powered {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 28px;
+}
+
+/* ---------- Chat page layout ---------- */
+.chat-page {
+  display: flex;
+  height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 280px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-top {
+  padding: 20px 18px 8px;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sidebar-logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* hidden on desktop, shown on phones (see bottom of file) */
+.close-sidebar {
+  display: none;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  color: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.close-sidebar:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.backdrop {
+  display: none;
+}
+
+.sidebar-title {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 24px;
+  margin-bottom: 6px;
+}
+
+.history-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #d0d0d6;
+}
+
+.history-item:hover {
+  background: var(--panel-light);
+}
+
+.history-item.active {
+  background: var(--panel-light);
+  border-left: 3px solid var(--orange);
+}
+
+.history-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.delete-btn:hover {
+  color: var(--orange);
+}
+
+.sidebar-bottom {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Upload button ---------- */
+.upload-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: rgba(255, 106, 0, 0.07);
+  border: 1.5px dashed rgba(255, 106, 0, 0.6);
+  border-radius: 14px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.upload-btn:hover,
+.upload-btn.dragging {
+  background: rgba(255, 106, 0, 0.16);
+  border-style: solid;
+  border-color: var(--orange);
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.3);
+}
+
+.upload-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.upload-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+.upload-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.upload-text strong {
+  font-size: 14px;
+}
+
+.upload-text small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Main chat area ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 106, 0, 0.1), transparent 50%),
+    var(--bg);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-box {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  border-radius: 12px;
+}
+
+.logo-box .bot {
+  filter: none;
+}
+
+.header-title h2 {
+  font-size: 17px;
+}
+
+.header-title small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.online {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--orange);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ---------- Messages ---------- */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  /* keeps the conversation in a centered column */
+  padding: 24px max(24px, calc((100% - 1100px) / 2));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state .bot {
+  margin: 0 auto 26px;
+}
+
+.empty-state h3 {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.chip {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--orange);
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--orange);
+  background: rgba(255, 106, 0, 0.1);
+}
+
+/* ---------- Message rows ---------- */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  animation: rise 0.35s ease both;
+}
+
+.row.user {
+  justify-content: flex-end;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* small bot badge next to every answer */
+.avatar-bot {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  border-radius: 12px;
+  box-shadow: 0 0 14px rgba(255, 106, 0, 0.35);
+}
+
+.avatar-bot svg.bot {
+  filter: none;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  max-width: 75%;
+  white-space: pre-wrap;
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  border-bottom-right-radius: 4px;
+}
+
+.message.bot {
+  min-width: 0;
+  max-width: calc(100% - 48px);
+  padding: 14px 18px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-top-left-radius: 4px;
+  font-size: 15px;
+}
+
+.message.status {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Formatted answers (Markdown) ---------- */
+.message.bot > :first-child { margin-top: 0; }
+.message.bot > :last-child  { margin-bottom: 0; }
+
+.message.bot p {
+  margin: 0 0 12px;
+}
+
+.message.bot h1,
+.message.bot h2,
+.message.bot h3,
+.message.bot h4 {
+  margin: 20px 0 8px;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.message.bot h1 {
+  font-size: 21px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.message.bot h2 {
+  font-size: 18px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.message.bot h3 {
+  font-size: 16px;
+  color: #ff8a3d;
+}
+
+.message.bot h4 {
+  font-size: 15px;
+  color: #d8d8de;
+}
+
+.message.bot strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.message.bot em {
+  color: #e4e4ea;
+}
+
+.message.bot ul,
+.message.bot ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+.message.bot li {
+  margin: 6px 0;
+  padding-left: 2px;
+}
+
+.message.bot li::marker {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.message.bot li > p {
+  margin: 0 0 6px;
+}
+
+.message.bot li > ul,
+.message.bot li > ol {
+  margin: 6px 0 0;
+}
+
+.message.bot code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  color: #ffb27a;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.message.bot pre {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.message.bot pre code {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e6e6ea;
+  background: none;
+  border: none;
+  padding: 0;
+  white-space: pre;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+.message.bot blockquote {
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  background: rgba(255, 106, 0, 0.06);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  color: #d0d0d6;
+}
+
+.message.bot blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.message.bot a {
+  color: #ff8a3d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.message.bot hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+.message.bot table {
+  display: block;            /* lets wide tables scroll sideways */
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border-collapse: collapse;
+}
+
+.message.bot th,
+.message.bot td {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.message.bot th {
+  background: var(--panel);
+  color: #fff;
+}
+
+.message.bot tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* ---------- Response animation ---------- */
+
+/* blinking cursor while the answer is being typed */
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--orange);
+  border-radius: 2px;
+  animation: caret 0.8s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* three bouncing dots while Megabot is thinking */
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: 0.4;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0);    opacity: 0.4; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+
+/* people who turn animations off in their system get none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Input area ---------- */
+.input-area {
+  padding: 12px max(24px, calc((100% - 1100px) / 2)) 10px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.input-box {
+  background: var(--bg);
+  border: 1.5px solid var(--orange);
+  border-radius: 18px;
+  padding: 14px 16px 12px;
+  box-shadow: 0 0 22px rgba(255, 106, 0, 0.15);
+}
+
+.input-box textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  max-height: 150px;
+}
+
+.input-box textarea::placeholder {
+  color: var(--muted);
+}
+
+.input-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Wikipedia ON/OFF pill */
+.wiki-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  color: var(--orange);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wiki-dot {
+  width: 8px;
+  height: 8px;
+  background: #555;
+  border-radius: 50%;
+}
+
+.badge {
+  background: #000;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.wiki-toggle.on {
+  border-color: var(--orange);
+}
+
+.wiki-toggle.on .wiki-dot {
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--orange);
+}
+
+.wiki-toggle.on .badge {
+  background: var(--orange);
+}
+
+.send-btn {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 106, 0, 0.4);
+}
+
+.send-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.disclaimer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+/* ---------- Sign-in page + loading page ---------- */
+.login-page,
+.center-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The sign-up form is tall: let the page scroll on short screens.
+   (auto margins keep everything centered when there is enough room) */
+.login-page {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.login-page .bot {
+  margin-top: auto;
+  margin-bottom: 22px;
+}
+
+.login-page .login-card {
+  margin-bottom: auto;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 30px;
+  box-shadow: 0 0 40px rgba(255, 106, 0, 0.12);
+}
+
+.login-card h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.login-card label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.login-card input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: white;
+  padding: 13px 15px;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+.login-card input:focus {
+  border-color: var(--orange);
+}
+
+.login-error {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin: -6px 0 16px;
+}
+
+.login-success {
+  color: #4cd98a;
+  font-size: 13px;
+  margin: -6px 0 16px;
+}
+
+.login-switch {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.login-card .btn-orange {
+  padding: 14px;
+}
+
+.login-card .btn-orange:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.loading-text {
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+/* ---------- Signed-in user card (bottom of sidebar) ---------- */
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info strong {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-info small {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout-btn {
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    left: -300px;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    transition: left 0.3s;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .close-sidebar {
+    display: block;
+  }
+
+  /* dark layer shown only while the sidebar is open */
+  .sidebar.open + .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .message.user {
+    max-width: 90%;
+  }
+
+  .avatar-bot {
+    display: none;
+  }
+
+  .message.bot {
+    max-width: 100%;
+  }
+
+  .welcome h1 {
+    font-size: 32px;
+  }
+}
